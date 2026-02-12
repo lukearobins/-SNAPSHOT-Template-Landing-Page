@@ -25,7 +25,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, variant }) => {
             Book My <span className="font-serif italic text-brandPrimary">Appointment</span>
           </h2>
           <p className="text-sm sm:text-base text-white/50 font-tight">
-            Take the first step toward predictable business growth.
+            Take the first step toward predictable growth in your niche.
           </p>
         </div>
         <div className="min-h-[400px]">

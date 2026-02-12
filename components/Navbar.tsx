@@ -49,7 +49,7 @@ const Navbar: React.FC<NavbarProps> = ({ onCtaClick }) => {
           onClick={onCtaClick}
           className="bg-brandCTA text-white px-5 py-2.5 rounded-xl font-tight font-bold hover:bg-blue-600 transition-all active:scale-95 text-sm outline-none"
         >
-          Book Discovery Session
+          Book My Appointment
         </button>
       </div>
     </nav>

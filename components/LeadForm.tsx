@@ -49,39 +49,74 @@ const LeadForm: React.FC<LeadFormProps> = ({ onClose, variant }) => {
   return (
     <div className="relative box-border">
       {onClose && (
-        <button onClick={onClose} type="button" className="absolute -top-14 -right-2 text-white/40">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+        <button onClick={onClose} type="button" className="absolute -top-14 -right-2 text-white/40 hover:text-white transition-colors">
+          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
       )}
       
-      <form onSubmit={handleSubmit} className={`space-y-4 ${isSubmitting ? 'opacity-50 pointer-events-none' : ''}`} noValidate>
-        <div className="space-y-3">
+      <form onSubmit={handleSubmit} className={`space-y-6 ${isSubmitting ? 'opacity-50 pointer-events-none' : ''}`} noValidate>
+        <div className="space-y-5">
           <div>
-            <label className="block text-[9px] font-medium text-white/30 mb-0.5 uppercase tracking-wider">Full Name</label>
-            <input required type="text" name="name" placeholder="John Doe" className="w-full bg-brandBackground border-2 border-gold/10 px-4 py-3 rounded-xl outline-none transition-all text-white" />
+            <label className="block text-sm font-semibold text-white/70 mb-2 uppercase tracking-widest">Full Name</label>
+            <input 
+              required 
+              type="text" 
+              name="name" 
+              placeholder="John Doe" 
+              className="w-full bg-brandBackground border-2 border-brandPrimary/20 px-4 py-4 rounded-xl outline-none focus:border-brandPrimary transition-all text-white text-lg placeholder:text-white/20" 
+            />
+            {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
           </div>
+
           <div>
-            <label className="block text-[9px] font-medium text-white/30 mb-0.5 uppercase tracking-wider">Phone Number</label>
+            <label className="block text-sm font-semibold text-white/70 mb-2 uppercase tracking-widest">Phone Number</label>
             <div className="flex gap-2">
-              <select value={selectedCountry} onChange={(e) => setSelectedCountry(e.target.value)} className="bg-brandBackground border-2 border-gold/10 px-2 rounded-xl text-white">
-                {countryCodes.map(c => <option key={c.code} value={c.code}>{c.flag} {c.code}</option>)}
+              <select 
+                value={selectedCountry} 
+                onChange={(e) => setSelectedCountry(e.target.value)} 
+                className="bg-brandBackground border-2 border-brandPrimary/20 px-3 rounded-xl text-white text-lg outline-none focus:border-brandPrimary"
+              >
+                {countryCodes.map(c => <option key={c.code} value={c.code} className="bg-brandBackground">{c.flag} {c.code}</option>)}
               </select>
-              <input required type="tel" name="phone" placeholder="(555) 000-0000" className="flex-1 bg-brandBackground border-2 border-gold/10 px-4 py-3 rounded-xl text-white" />
+              <input 
+                required 
+                type="tel" 
+                name="phone" 
+                placeholder="(555) 000-0000" 
+                className="flex-1 bg-brandBackground border-2 border-brandPrimary/20 px-4 py-4 rounded-xl text-white text-lg outline-none focus:border-brandPrimary placeholder:text-white/20" 
+              />
             </div>
+            {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
           </div>
+
           <div>
-            <label className="block text-[9px] font-medium text-white/30 mb-0.5 uppercase tracking-wider">Email Address</label>
-            <input required type="email" name="email" placeholder="john@example.com" className="w-full bg-brandBackground border-2 border-gold/10 px-4 py-3 rounded-xl text-white" />
+            <label className="block text-sm font-semibold text-white/70 mb-2 uppercase tracking-widest">Email Address</label>
+            <input 
+              required 
+              type="email" 
+              name="email" 
+              placeholder="john@example.com" 
+              className="w-full bg-brandBackground border-2 border-brandPrimary/20 px-4 py-4 rounded-xl text-white text-lg outline-none focus:border-brandPrimary placeholder:text-white/20" 
+            />
+            {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
           </div>
-          <div className="space-y-2 pt-2">
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input type="checkbox" className="mt-1 w-4 h-4 rounded border-gold/20 bg-brandBackground text-brandPrimary" />
-              <span className="text-[10px] text-white/40">I consent to receive messages from [Business Name]. Msg/Data rates apply. STOP to opt-out.</span>
+
+          <div className="pt-4">
+            <label className="flex items-start gap-4 cursor-pointer group">
+              <div className="relative flex items-center">
+                <input type="checkbox" className="peer h-5 w-5 cursor-pointer appearance-none rounded border-2 border-brandPrimary/30 bg-brandBackground checked:bg-brandPrimary checked:border-brandPrimary transition-all" />
+                <svg className="absolute w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100 left-0.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={4} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <span className="text-sm text-white/50 leading-tight group-hover:text-white/70 transition-colors">
+                I consent to receive messages from [Business Name]. Msg/Data rates apply. STOP to opt-out.
+              </span>
             </label>
           </div>
         </div>
         
-        <button type="submit" className="w-full bg-brandCTA text-white py-4 rounded-xl text-lg font-bold hover:bg-blue-600 transition-all active:scale-[0.98]">
+        <button type="submit" className="w-full bg-brandCTA text-white py-5 rounded-xl text-xl font-bold hover:bg-blue-600 transition-all active:scale-[0.98] shadow-lg shadow-brandCTA/20">
           {isSubmitting ? 'Redirecting...' : 'Continue To Book My Session'}
         </button>
       </form>

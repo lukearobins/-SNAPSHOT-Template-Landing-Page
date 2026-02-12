@@ -1,30 +1,29 @@
-
 import React from 'react';
 
 const props = [
   {
-    title: "Know Exactly What Your Smile Will Look Like",
-    description: "We show you your new smile on screen, so you can feel 100% sure about the look before anything happens.",
-    icon: "⭐",
-    image: "https://picsum.photos/seed/dental1/800/600"
+    title: "A Proven System for Predictable Growth",
+    description: "Stop relying on word of mouth or inconsistent marketing. We implement a structured framework designed to generate qualified interest every single week.",
+    icon: "📈",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
   },
   {
-    title: "Get a Natural Smile That Actually Fits Your Face",
-    description: "We design your smile with ultra thin, custom veneers made by a top level ceramist, so you can feel confident that your smile won’t look fake or overdone.",
-    icon: "⭐",
-    image: "https://picsum.photos/seed/dental2/800/600"
+    title: "Qualified Leads That Actually Convert",
+    description: "Our process filters out the window shoppers, ensuring that when you do get a booking, it's with someone who is ready to move forward and fits your ideal client profile.",
+    icon: "🎯",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800"
   },
   {
-    title: "Feel Comfortable and In Control the Whole Way",
-    description: "We explain everything clearly from the start, so you can relax knowing there is no pressure and last minute surprises.",
-    icon: "⭐",
-    image: "https://picsum.photos/seed/dental3/800/600"
+    title: "Scale Your Operations Without the Stress",
+    description: "Free up your time by automating the discovery and booking process. Focus on delivering results while our system handles the heavy lifting of filling your calendar.",
+    icon: "⚡",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800"
   }
 ];
 
 const ValueProps: React.FC = () => {
   return (
-    <div className="space-y-32">
+    <div className="max-w-6xl mx-auto space-y-32">
       {props.map((prop, idx) => (
         <div key={idx} className={`flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-16`}>
           <div className="flex-1">
@@ -42,7 +41,7 @@ const ValueProps: React.FC = () => {
             <div className="rounded-3xl overflow-hidden border-2 border-gold/20 shadow-2xl aspect-[4/3] relative group">
                <img src={prop.image} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" alt={prop.title} />
                <div className="absolute inset-0 bg-gradient-to-t from-brandBackground/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
-                  <p className="text-brandPrimary font-serif italic text-2xl">Patient Case Result</p>
+                  <p className="text-brandPrimary font-serif italic text-2xl">Client Success Result</p>
                </div>
             </div>
           </div>

@@ -8,6 +8,7 @@ import Offer from './Offer';
 import FAQ from './FAQ';
 import Modal from './Modal';
 import VideoTestimonials from './VideoTestimonials';
+import ValueProps from './ValueProps';
 
 const LandingPageB: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -26,6 +27,12 @@ const LandingPageB: React.FC = () => {
 
         <section id="video" className="bg-brandBackground pb-12 pt-0 mt-[-1rem]">
           <VideoSection />
+        </section>
+
+        <section id="benefits" className="py-24 bg-brandBackground">
+          <div className="container mx-auto px-4">
+            <ValueProps />
+          </div>
         </section>
 
         <section id="reviews" className="bg-dark-accent py-24 border-y border-gold/10">
@@ -50,7 +57,7 @@ const LandingPageB: React.FC = () => {
                 onClick={openModal}
                 className="bg-brandCTA text-white px-10 py-5 rounded-2xl font-tight font-bold hover:bg-blue-600 transition-all active:scale-95 shadow-xl shadow-brandCTA/20"
               >
-                Book My Smile Discovery Session
+                Book My Appointment
               </button>
             </div>
           </div>
@@ -65,13 +72,13 @@ const LandingPageB: React.FC = () => {
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <h2 className="text-5xl md:text-7xl font-tight font-semibold tracking-tight mb-12 text-white leading-tight">
-                Ready To See Your <span className="font-serif italic text-brandPrimary">New Smile?</span>
+                Ready To Grow Your <span className="font-serif italic text-brandPrimary">Business?</span>
               </h2>
               <button 
                 onClick={openModal}
                 className="bg-brandCTA text-white px-12 py-6 rounded-2xl text-2xl font-tight font-bold hover:scale-[1.05] transition-all active:scale-95 shadow-2xl shadow-brandCTA/30"
               >
-                Book My Session Now
+                Book My Appointment Now
               </button>
             </div>
           </div>
